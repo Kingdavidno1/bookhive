@@ -1,26 +1,54 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Global Dark Theme Overrides */
+html.dark,
+html.dark body {
+  background-color: #0e0c15 !important;
+  color: #f4f4f8 !important;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Targets any element using bg-[#F6F7FB] or bg-[#F8F9FC] */
+html.dark [class*="bg-[#F6F7FB]"],
+html.dark [class*="bg-[#F8F9FC]"] {
+  background-color: #0e0c15 !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Targets white cards and sections */
+html.dark .bg-white {
+  background-color: #171422 !important;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Targets main dark headings and body text */
+html.dark [class*="text-[#14131D]"] {
+  color: #f4f4f8 !important;
 }
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Targets light borders */
+html.dark [class*="border-slate-"] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Targets subtle gray pills/badges */
+html.dark .bg-slate-100,
+html.dark .bg-slate-50 {
+  background-color: #211d30 !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1e1a2b !important;
+  color: #f4f4f8 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+} 
